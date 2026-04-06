@@ -1,0 +1,105 @@
+import Foundation
+
+var saldo: Double = 0
+var opcion = 0
+var continuar = "si"
+
+repeat {
+
+    print("\n===== BANCO MEXICANO =====")
+    print("1. Depósito")
+    print("2. Retiro")
+    print("3. Saldo")
+    print("4. Salir")
+    print("Seleccione una opción:")
+
+    if let entrada = readLine(), let numero = Int(entrada) {
+        opcion = numero
+    }
+
+    switch opcion {
+
+    // DEPÓSITO
+    case 1:
+        var otroDeposito = "si"
+
+        repeat {
+
+            print("Ingrese la cantidad a depositar:")
+
+            if let entrada = readLine(), let cantidad = Double(entrada) {
+                saldo += cantidad
+                print("Depósito realizado correctamente.")
+                print("Saldo actual: $\(saldo)")
+            }
+
+            print("¿Desea realizar otro depósito? (si/no)")
+            if let respuesta = readLine() {
+                otroDeposito = respuesta.lowercased()
+            }
+
+        } while otroDeposito == "si"
+
+        print("¿Desea realizar otra operación? (si/no)")
+        if let respuesta = readLine() {
+            continuar = respuesta.lowercased()
+        }
+
+    // RETIRO
+    case 2:
+
+        if saldo == 0 {
+            print("No cuenta con saldo en su cuenta.")
+        } else {
+
+            var otroRetiro = "si"
+
+            repeat {
+
+                print("Ingrese la cantidad a retirar:")
+
+                if let entrada = readLine(), let cantidad = Double(entrada) {
+
+                    if cantidad <= saldo {
+                        saldo -= cantidad
+                        print("Retiro realizado correctamente.")
+                        print("Saldo restante: $\(saldo)")
+                    } else {
+                        print("No cuenta con el saldo suficiente.")
+                    }
+
+                }
+
+                print("¿Desea realizar otro retiro? (si/no)")
+                if let respuesta = readLine() {
+                    otroRetiro = respuesta.lowercased()
+                }
+
+            } while otroRetiro == "si"
+        }
+
+        print("¿Desea realizar otra operación? (si/no)")
+        if let respuesta = readLine() {
+            continuar = respuesta.lowercased()
+        }
+
+    // CONSULTA DE SALDO
+    case 3:
+
+        print("Su saldo actual es: $\(saldo)")
+
+        print("¿Desea realizar otra operación? (si/no)")
+        if let respuesta = readLine() {
+            continuar = respuesta.lowercased()
+        }
+
+    // SALIR
+    case 4:
+        print("Sesión cerrada. Gracias por usar Banco Mexicano.")
+        continuar = "no"
+
+    default:
+        print("Opción no válida")
+    }
+
+} while continuar == "si"
