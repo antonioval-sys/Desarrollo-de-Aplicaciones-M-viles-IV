@@ -1,0 +1,89 @@
+import Foundation
+
+// Productos
+var articulo1 = ("Camisa", 350.0, 10)
+var articulo2 = ("Pantalón", 600.0, 5)
+var articulo3 = ("Vestido", 800.0, 3)
+var articulo4 = ("Chaqueta", 1200.0, 2)
+
+var opcion = 0
+
+repeat {
+    
+    print("===== Boutique Norma =====")
+    print("Artículos disponibles:")
+    print("1. \(articulo1.0) - Precio: $\(articulo1.1) - Stock: \(articulo1.2)")
+    print("2. \(articulo2.0) - Precio: $\(articulo2.1) - Stock: \(articulo2.2)")
+    print("3. \(articulo3.0) - Precio: $\(articulo3.1) - Stock: \(articulo3.2)")
+    print("4. \(articulo4.0) - Precio: $\(articulo4.1) - Stock: \(articulo4.2)")
+    
+    print("\nMenú:")
+    print("1. Comprar artículo")
+    print("2. Salir")
+    
+    if let entrada = readLine(), let numero = Int(entrada) {
+        opcion = numero
+    }
+    
+    if opcion == 1 {
+        
+        print("\nSeleccione el número del artículo que desea comprar:")
+        
+        if let entrada = readLine(), let seleccion = Int(entrada) {
+            
+            print("Ingrese la cantidad que desea comprar:")
+            
+            if let entradaCantidad = readLine(), let cantidad = Int(entradaCantidad) {
+                
+                switch seleccion {
+                    
+                case 1:
+                    if cantidad <= articulo1.2 {
+                        articulo1.2 -= cantidad
+                        let total = articulo1.1 * Double(cantidad)
+                        print("Compraste \(cantidad) \(articulo1.0)")
+                        print("Total a pagar: $\(total)")
+                    } else {
+                        print("No hay suficiente stock")
+                    }
+                    
+                case 2:
+                    if cantidad <= articulo2.2 {
+                        articulo2.2 -= cantidad
+                        let total = articulo2.1 * Double(cantidad)
+                        print("Compraste \(cantidad) \(articulo2.0)")
+                        print("Total a pagar: $\(total)")
+                    } else {
+                        print("No hay suficiente stock")
+                    }
+                    
+                case 3:
+                    if cantidad <= articulo3.2 {
+                        articulo3.2 -= cantidad
+                        let total = articulo3.1 * Double(cantidad)
+                        print("Compraste \(cantidad) \(articulo3.0)")
+                        print("Total a pagar: $\(total)")
+                    } else {
+                        print("No hay suficiente stock")
+                    }
+                    
+                case 4:
+                    if cantidad <= articulo4.2 {
+                        articulo4.2 -= cantidad
+                        let total = articulo4.1 * Double(cantidad)
+                        print("Compraste \(cantidad) \(articulo4.0)")
+                        print("Total a pagar: $\(total)")
+                    } else {
+                        print("No hay suficiente stock")
+                    }
+                    
+                default:
+                    print("Opción no válida")
+                }
+            }
+        }
+    }
+    
+} while opcion != 2
+
+print("Gracias por visitar Boutique Norma")
