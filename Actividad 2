@@ -1,0 +1,81 @@
+import Foundation
+
+var saldo: Double = 0
+var opcion = 0
+var continuar = "si"
+
+repeat {
+    
+    print("\n===== BANCO MEXICANO =====")
+    print("1. Depósito")
+    print("2. Retiro")
+    print("3. Saldo")
+    print("4. Salir")
+    print("Seleccione una opción:")
+
+    if let entrada = readLine(), let numero = Int(entrada) {
+        opcion = numero
+    }
+
+    switch opcion {
+        
+    case 1:
+        var otroDeposito = "si"
+        
+        repeat {
+            print("Ingrese la cantidad a depositar:")
+            
+            if let entrada = readLine(), let cantidad = Double(entrada) {
+                saldo += cantidad
+                print("Depósito realizado correctamente.")
+                print("Saldo actual: $\(saldo)")
+            }
+            
+            print("¿Desea realizar otro depósito? (si/no)")
+            if let respuesta = readLine() {
+                otroDeposito = respuesta.lowercased()
+            }
+            
+        } while otroDeposito == "si"
+        
+        print("¿Desea realizar otra operación? (si/no)")
+        if let respuesta = readLine() {
+            continuar = respuesta.lowercased()
+        }
+
+    case 2:
+        print("Ingrese la cantidad a retirar:")
+        
+        if let entrada = readLine(), let cantidad = Double(entrada) {
+            
+            if cantidad <= saldo {
+                saldo -= cantidad
+                print("Retiro realizado correctamente.")
+                print("Saldo actual: $\(saldo)")
+            } else {
+                print("Fondos insuficientes.")
+            }
+        }
+        
+        print("¿Desea realizar otra operación? (si/no)")
+        if let respuesta = readLine() {
+            continuar = respuesta.lowercased()
+        }
+
+    case 3:
+        print("Su saldo actual es: $\(saldo)")
+        
+        print("¿Desea realizar otra operación? (si/no)")
+        if let respuesta = readLine() {
+            continuar = respuesta.lowercased()
+        }
+
+    case 4:
+        print("Sesión cerrada. Gracias por usar Banco Mexicano.")
+        continuar = "no"
+
+    default:
+        print("Opción no válida")
+    }
+
+} while continuar == "si"
